@@ -8,17 +8,17 @@ from .serializers  import StudySerializer , SubjectSerializer
 
 class SubjectCreateApiView(CreateAPIView):
     serializer_class = SubjectSerializer
-    queryset = Subject
+    queryset = Subject.objects.all()
 
 class StudyCreateApiView(CreateAPIView):
     serializer_class = StudySerializer
-    queryset = Study
+    queryset = Study.objects.all()
 class SubjectListApiView(ListAPIView):
     serializer_class = SubjectSerializer
-    queryset = Subject
+    queryset = Subject.objects.all()
 class StudyListApiView(ListAPIView):
     serializer_class = StudySerializer
-    queryset = Study    
+    queryset = Study.objects.all()    
 # class StudyRetrieveApiView(RetrieveAPIView):
 #     serializer_class = StudySerializer
 #     queryset = Study

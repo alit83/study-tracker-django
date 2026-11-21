@@ -1,0 +1,36 @@
+$kind: http-request
+name: Create Study
+method: POST
+url: "{{base_url}}/study/api/v1/study-create/"
+order: 2000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "subject": 2,
+      "ended_date": "2026-11-26T22:51:47Z"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Response has required fields", function () {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property("id");
+          pm.expect(json).to.have.property("ended_date");
+          pm.expect(json).to.have.property("subject");
+          pm.expect(json).to.have.property("started_date");
+      });
+
+      pm.test("Room name matches request", function () {
+          const json = pm.response.json();
+          pm.expect(json.ended_date).to.eql("2026-11-26T22:51:47Z");
+      });
+
+    
+    language: text/javascript
